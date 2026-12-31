@@ -1,25 +1,24 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+const links = [["/teams", "Explore Teams"], ["/people", "Find Teammates"], ["/create-team", "Create a Team"], ["/workspace", "Workspace"], ["/profile", "My Profile"]] as const;
+
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b bg-card">
+      <header className="sticky top-0 z-10 bg-white shadow-sm">
         <nav className="page flex flex-wrap items-center justify-between gap-3 py-3">
-          <Link to="/"><img src="/logo.png" alt="Mosh-Lwahdak مش لوحدك" className="h-16 w-auto" /></Link>
+          <Link to="/"><img src="/logo.png" alt="Mosh-Lwahdak" className="h-12 w-auto" /></Link>
           <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-primary">
-            <Link to="/teams">Explore Teams</Link>
-            <Link to="/people">Find Teammates</Link>
-            <Link to="/create-team">Create a Team</Link>
-            <Link to="/workspace">Workspace</Link>
-            <Link to="/profile">My Profile</Link>
+            {links.map(([to, label]) => <Link key={to} to={to} activeProps={{ className: "border-b-2 border-mint" }}>{label}</Link>)}
             <Link to="/auth" className="rounded-full bg-cta px-5 py-2 text-cta-foreground">Login / Sign Up</Link>
           </div>
         </nav>
       </header>
       <main className="flex-1">{children}</main>
-      <footer className="bg-primary-deep py-8 text-center text-primary-foreground">
-        <p dir="rtl" className="font-arabic">من أول فكرة، لأول تيم، لأول إنجاز... مش لوحدك.</p>
+      <footer className="bg-primary-deep py-10 text-center text-primary-foreground">
+        <p className="text-lg font-bold">Mosh-Lwahdak</p>
+        <p dir="rtl" className="font-arabic mt-2">من أول فكرة، لأول تيم، لأول إنجاز... مش لوحدك.</p>
       </footer>
     </div>
   );
