@@ -24,7 +24,7 @@ function Index() {
       <header className="bg-primary-deep text-primary-foreground">
         <nav className="page flex items-center justify-between py-4">
           <a href="#top" className="font-bold">Mosh-Lwahdak <span dir="rtl" className="font-arabic text-mint">مش لوحدك</span></a>
-          <a href="#how" className="text-sm">How It Works</a>
+          <div className="flex gap-4 text-sm"><a href="#how">How It Works</a><a href="/auth">Login / Sign Up</a></div>
         </nav>
       </header>
       <main id="top">
