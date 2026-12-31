@@ -10,6 +10,8 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-primary">
             <Link to="/teams">Explore Teams</Link>
             <Link to="/people">Find Teammates</Link>
+            <Link to="/create-team">Create a Team</Link>
+            <Link to="/profile">My Profile</Link>
             <Link to="/auth" className="rounded-full bg-cta px-5 py-2 text-cta-foreground">Login / Sign Up</Link>
           </div>
         </nav>
