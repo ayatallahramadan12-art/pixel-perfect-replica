@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout, Tags } from "@/components/layout";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,13 +27,13 @@ function Teams() {
         {data && shown.length === 0 && <p>No teams found.</p>}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((t) => (
-            <article key={t.id} className="surface surface-hover p-6">
+            <Link key={t.id} to="/team/$id" params={{ id: t.id }} className="surface surface-hover block p-6">
               <span className="eyebrow text-muted-foreground">{t.category}</span>
               <h2 className="mt-2 text-xl font-bold">{t.name}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{t.description}</p>
               <Tags items={t.required_skills} />
               <p className="mt-4 text-sm font-semibold">{t.members_needed} members needed · {t.status.replace("_", " ")}</p>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
