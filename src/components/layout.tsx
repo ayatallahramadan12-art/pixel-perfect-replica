@@ -23,7 +23,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-10 border-b bg-white">
         <nav className="page flex flex-wrap items-center justify-between gap-3 py-3">
-          <Link to="/"><img src="/logo.png" alt="Mosh-Lwahdak" className="h-14 w-60 object-cover object-[50%_36%]" /></Link>
+          <Link to="/"><img src="/logo.svg" alt="Mosh-Lwahdak" className="h-14 w-auto" /></Link>
           <div className="flex flex-wrap items-center gap-1 text-sm font-semibold text-primary">
             {links.map(([to, label]) => <Link key={to} to={to} className="rounded-xl px-3 py-2" activeProps={{ className: "bg-mint-soft" }}>{label}</Link>)}
             <a href="/#how" className="px-3 py-2">How It Works</a>
