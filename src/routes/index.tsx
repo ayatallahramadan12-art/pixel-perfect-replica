@@ -6,6 +6,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+// Photo by Vitaly Gariev on Unsplash (Unsplash License)
+const photo = "https://images.unsplash.com/photo-1758270705317-3ef6142d306f?fm=jpg&q=70&w=1200&auto=format&fit=crop";
+
 const steps = [
   ["Discover People", "Find teammates by skills and interests."],
   ["Build Your Team", "Agree on roles, commitment and milestones."],
@@ -28,7 +31,7 @@ function Index() {
             <p className="mt-8 font-semibold">For students, makers, and ambitious ideas.</p>
           </div>
           <div className="relative animate-rise">
-            <img src="/team.jpg" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/hero.svg"; }} alt="A team working together" className="aspect-[7/5] w-full rounded-3xl border border-mint bg-mint-soft object-cover shadow-2xl" />
+            <img src={photo} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/hero.svg"; }} alt="Students working together around a laptop" className="aspect-[7/5] w-full rounded-3xl border border-mint bg-mint-soft object-cover shadow-2xl" />
             <span className="absolute -right-2 top-5 rounded-xl bg-cta px-5 py-3 font-semibold text-cta-foreground">✦ Better together</span>
             <div className="absolute -bottom-5 -left-4 rounded-xl bg-white p-4 text-primary shadow-xl">
               <p className="font-bold">The team is coming together</p>
