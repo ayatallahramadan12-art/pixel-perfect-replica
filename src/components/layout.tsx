@@ -43,9 +43,16 @@ export function Layout({ children }: { children: ReactNode }) {
         </section>
       )}
       <main className={`flex-1 ${banner ? "[&_h1]:sr-only" : ""}`}>{children}</main>
-      <footer className="bg-primary-deep py-10 text-center text-primary-foreground">
-        <p className="text-lg font-bold">Mosh-Lwahdak</p>
-        <p dir="rtl" className="font-arabic mt-2">من أول فكرة، لأول تيم، لأول إنجاز... مش لوحدك.</p>
+      <footer className="bg-primary-deep py-12 text-primary-foreground">
+        <div className="page flex flex-wrap justify-between gap-8">
+          <div>
+            <p className="text-2xl font-bold">Mosh-Lwahdak</p>
+            <p className="mt-2 max-w-sm opacity-80">From the first idea, to the first team, to the first achievement: you’re not alone.</p>
+          </div>
+          <nav className="flex flex-col gap-2 text-sm">
+            {links.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+          </nav>
+        </div>
       </footer>
     </div>
   );
