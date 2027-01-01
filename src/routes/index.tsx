@@ -1,73 +1,96 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Rocket, Search, UsersRound } from "lucide-react";
-import { useState } from "react";
+import { CalendarClock, KanbanSquare, MessagesSquare, Rocket, Search, UsersRound, Vote } from "lucide-react";
 import { Layout } from "@/components/layout";
-import { TeamCard, useTeams } from "@/components/team-card";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Mosh-Lwahdak | You Don't Build Alone" }] }),
   component: Index,
 });
 
-// Photo by Vitaly Gariev on Unsplash (Unsplash License)
-const hero = "https://images.unsplash.com/photo-1758270705317-3ef6142d306f?fm=jpg&q=70&w=1200&auto=format&fit=crop";
-const outline = "rounded-xl border border-mint px-6 py-4 font-semibold";
+// Photos by Vitaly Gariev on Unsplash (Unsplash License)
+const img = (id: string) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=75&w=1200&auto=format&fit=crop`;
+const cta = "inline-block rounded-xl bg-cta px-6 py-4 font-semibold text-cta-foreground transition hover:-translate-y-0.5";
+
 const steps = [
-  [Search, "Discover People", "Search by skill and interest.", "/people", "Find Teammates"],
-  [UsersRound, "Build Your Team", "Create a project and choose the roles you need.", "/create-team", "Create a Project"],
-  [Rocket, "Organize and Achieve", "Assign tasks, set deadlines and track progress.", "/workspace", "Open Workspace"],
-] as const;
+  { icon: Search, title: "Discover People", text: "Search by skill and interest to find people who complete you." },
+  { icon: UsersRound, title: "Build Your Team", text: "Create a project, choose the roles you need and accept requests." },
+  { icon: Rocket, title: "Organize and Achieve", text: "Assign tasks, set deadlines and watch your progress grow." },
+];
+const tools = [
+  { icon: KanbanSquare, title: "Task board", text: "Priorities, deadlines and review before a task is done." },
+  { icon: MessagesSquare, title: "Team chat", text: "Reply, pin and turn a message into a task." },
+  { icon: Vote, title: "Decisions", text: "Vote together and keep a record of what you chose." },
+  { icon: CalendarClock, title: "Availability", text: "See when everyone is free and plan meetings." },
+];
 
 function Index() {
-  const [active, setActive] = useState(0);
-  const { data: teams = [] } = useTeams();
-  const [, , text, to, label] = steps[active];
-
   return (
     <Layout>
       <section className="bg-primary-deep text-primary-foreground">
-        <div className="page grid items-center gap-12 py-16 md:grid-cols-2">
+        <div className="page grid items-center gap-14 py-20 md:grid-cols-2">
           <div className="animate-rise">
-            <h1 className="text-5xl font-extrabold leading-tight text-primary-foreground sm:text-6xl">You Don’t Build <span className="text-[#C7F464]">Alone.</span></h1>
-            <p className="mt-5 max-w-lg text-lg opacity-90">Find the right people, build your team, and turn your ideas into real projects.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/teams" className="rounded-xl bg-cta px-6 py-4 font-semibold text-cta-foreground">Explore Teams</Link>
-              <Link to="/people" className={outline}>Find Teammates</Link>
-              <Link to="/create-team" className={outline}>Create a Project</Link>
+            <h1 className="text-5xl font-extrabold leading-[1.05] text-primary-foreground sm:text-7xl">You Don’t Build <span className="block text-[#C7F464]">Alone.</span></h1>
+            <p className="mt-6 max-w-lg text-xl leading-relaxed opacity-90">Find the right people, build your dream team, and turn your ideas into real projects.</p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link to="/teams" className={cta}>Explore Teams</Link>
+              <Link to="/create-team" className="rounded-xl border border-mint px-6 py-4 font-semibold">Create a Project</Link>
             </div>
           </div>
-          <img src={hero} alt="Students working together around a laptop" className="aspect-[4/3] w-full animate-rise rounded-3xl bg-mint-soft object-cover shadow-2xl" />
+          <div className="relative animate-rise">
+            <img src={img("1758270705317-3ef6142d306f")} alt="Students working together around a laptop" className="aspect-[7/5] w-full rounded-3xl bg-mint-soft object-cover shadow-2xl" />
+            <p className="absolute -right-2 top-6 rounded-xl bg-cta px-5 py-3 font-semibold text-cta-foreground shadow-lg">Better together</p>
+            <div className="absolute -bottom-6 -left-3 rounded-2xl bg-white p-5 text-primary shadow-xl">
+              <p className="font-bold">The team is coming together</p>
+              <p className="text-sm">Good ideas grow with good people.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="how" className="page py-16">
-        <h2 className="text-center text-3xl font-bold">How It Works</h2>
-        <div className="relative mx-auto mt-10 grid max-w-3xl grid-cols-3 text-center">
-          <div className="absolute left-[16%] right-[16%] top-7 h-0.5 bg-mint" />
-          {steps.map(([Icon, title], i) => (
-            <button key={title} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} aria-pressed={active === i} className="relative flex flex-col items-center gap-3 px-1 text-sm font-semibold sm:text-base">
-              <span className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-mint transition ${active === i ? "bg-primary text-primary-foreground" : "bg-card text-primary"}`}><Icon aria-hidden="true" /></span>
-              {title}
-            </button>
+      <section id="how" className="page py-24">
+        <h2 className="text-center text-4xl font-extrabold">From idea to done, in three steps</h2>
+        <ol className="relative mt-14 grid gap-10 md:grid-cols-3">
+          <li aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-0.5 bg-mint md:block" />
+          {steps.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="group relative text-center">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-mint bg-card text-primary transition group-hover:bg-primary group-hover:text-primary-foreground"><Icon aria-hidden="true" /></span>
+              <h3 className="mt-5 text-2xl font-bold">{title}</h3>
+              <p className="mx-auto mt-2 max-w-xs text-muted-foreground">{text}</p>
+            </li>
           ))}
-        </div>
-        <div className="surface mx-auto mt-8 max-w-xl p-6 text-center">
-          <p className="text-lg">{text}</p>
-          <Link to={to} className="mt-3 inline-block font-semibold text-primary underline">{label}</Link>
+        </ol>
+      </section>
+
+      <section className="bg-mint-soft py-24">
+        <div className="page grid items-center gap-14 md:grid-cols-2">
+          <img src={img("1758270705518-b61b40527e76")} alt="A group of students collaborating" loading="lazy" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
+          <div>
+            <h2 className="text-4xl font-extrabold">One place to keep your team moving</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Finding people is the start. Your workspace helps you finish.</p>
+            <ul className="mt-8 divide-y divide-primary/15">
+              {tools.map(({ icon: Icon, title, text }) => (
+                <li key={title} className="flex gap-4 py-5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Icon aria-hidden="true" className="h-5 w-5" /></span>
+                  <div>
+                    <h3 className="text-lg font-bold">{title}</h3>
+                    <p className="text-muted-foreground">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {teams.length > 0 && (
-        <section className="page pb-20">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 className="text-3xl font-bold">Projects looking for people</h2>
-            <Link to="/teams" className="font-semibold text-primary underline">View all teams</Link>
+      <section className="page py-24">
+        <div className="rounded-3xl bg-primary px-6 py-16 text-center text-primary-foreground">
+          <h2 className="text-4xl font-extrabold text-primary-foreground">Your next project starts with the right people.</h2>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link to="/auth" className={cta}>Get Started</Link>
+            <Link to="/people" className="rounded-xl border border-mint px-6 py-4 font-semibold">Find Teammates</Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {teams.slice(0, 3).map((t) => <TeamCard key={t.id} team={t} />)}
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
     </Layout>
   );
 }
