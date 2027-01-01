@@ -12,7 +12,8 @@ export const Route = createFileRoute("/workspace")({ component: Workspace });
 const field = "w-full rounded-xl border border-input bg-card px-3 py-2";
 const btn = "rounded-xl bg-cta px-4 py-2 font-semibold text-cta-foreground";
 const tabs = ["Overview", "Tasks", "Chat", "Meetings", ...Object.keys(extraTabs), "Agreement", "Links", "My History"];
-const kinds = ["whatsapp", "discord", "drive", "github", "figma", "other"];
+const kinds = ["github", "figma", "drive", "whatsapp", "discord", "other"];
+const kindNames: Record<string, string> = { github: "GitHub", figma: "Figma", drive: "Google Drive", whatsapp: "WhatsApp", discord: "Discord", other: "Documentation and resources" };
 
 function Workspace() {
   const [selected, setSelected] = useState("");
@@ -74,7 +75,7 @@ function Workspace() {
   const members = space.data?.members ?? [];
   const tasks: any[] = space.data?.tasks ?? [];
   const milestones = space.data?.milestones ?? [];
-  const links = (space.data?.links ?? []).filter((l) => !l.label.startsWith("Meeting: "));
+  const links = (space.data?.links ?? []).filter((l) => !l.label.startsWith("Meeting: ") && /^https?:/i.test(l.url));
   const done = tasks.filter((t) => t.status === "completed").length;
   const today = new Date().toISOString().slice(0, 10);
   const open = tasks.filter((t) => t.status !== "completed");
@@ -174,17 +175,26 @@ function Workspace() {
             )}
 
             {tab === "Links" && (
-              <section className="surface space-y-3 p-6">
-                <h2 className="text-xl font-bold">External Links</h2>
+              <section className="surface space-y-4 p-6">
+                <h2 className="text-xl font-bold">Links and Resources</h2>
+                <form className="grid gap-2 md:grid-cols-4" onSubmit={(e) => { const v = values(e); void run(supabase.from("external_links").insert({ team_id: teamId, kind: v.kind, url: v.url, label: v.title })); }}>
+                  <input name="title" dir="auto" required maxLength={80} placeholder="Title" className={field} />
+                  <select name="kind" aria-label="Category" className={field}>{kinds.map((k) => <option key={k} value={k}>{kindNames[k]}</option>)}</select>
+                  <input name="url" type="url" pattern="https?://.*" required placeholder="https://..." className={field} />
+                  <button className={btn}>Add link</button>
+                </form>
                 {links.length === 0 && <p>No links yet.</p>}
-                {links.filter((l) => /^https?:/i.test(l.url)).map((l) => <a key={l.id} href={l.url} target="_blank" rel="noreferrer" className="block rounded-xl border p-3 font-semibold capitalize">{l.label || l.kind} ↗</a>)}
-                {isLeader && (
-                  <form className="flex flex-wrap gap-2" onSubmit={(e) => { const v = values(e); void run(supabase.from("external_links").insert({ team_id: teamId, kind: v.kind, url: v.url, label: v.kind })); }}>
-                    <select name="kind" className={field}>{kinds.map((k) => <option key={k}>{k}</option>)}</select>
-                    <input name="url" type="url" pattern="https?://.*" required placeholder="https://..." className={field} />
-                    <button className={btn}>Add link</button>
-                  </form>
-                )}
+                {kinds.filter((k) => links.some((l) => l.kind === k)).map((k) => (
+                  <div key={k}>
+                    <h3 className="font-bold">{kindNames[k]}</h3>
+                    {links.filter((l) => l.kind === k).map((l) => (
+                      <div key={l.id} className="mt-2 flex items-center justify-between gap-3 rounded-xl border p-3">
+                        <a href={l.url} target="_blank" rel="noreferrer" dir="auto" className="font-semibold underline">{l.label || l.url} ↗</a>
+                        <button onClick={() => run(supabase.from("external_links").delete().eq("id", l.id))} className="text-sm underline">Delete</button>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </section>
             )}
           </>
