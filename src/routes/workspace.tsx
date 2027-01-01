@@ -10,7 +10,7 @@ export const Route = createFileRoute("/workspace")({ component: Workspace });
 const field = "w-full rounded-xl border border-input bg-card px-3 py-2";
 const btn = "rounded-xl bg-cta px-4 py-2 font-semibold text-cta-foreground";
 const columns = [["todo", "To Do"], ["in_progress", "In Progress"], ["completed", "Completed"]] as const;
-const tabs = ["Overview", "Tasks", "Chat", "Agreement", "Links", "My History"];
+const tabs = ["Overview", "Tasks", "Chat", "Meetings", "Agreement", "Links", "My History"];
 const kinds = ["whatsapp", "discord", "drive", "github", "figma", "other"];
 
 function Workspace() {
@@ -70,7 +70,7 @@ function Workspace() {
   const members = space.data?.members ?? [];
   const tasks = space.data?.tasks ?? [];
   const milestones = space.data?.milestones ?? [];
-  const links = space.data?.links ?? [];
+  const links = (space.data?.links ?? []).filter((l) => !l.label.startsWith("Meeting: "));
   const done = tasks.filter((t) => t.status === "completed").length;
   const today = new Date().toISOString().slice(0, 10);
   const overdue = tasks.filter((t) => t.status !== "completed" && t.due_date && t.due_date < today).length;
@@ -98,7 +98,11 @@ function Workspace() {
             </div>
             <p role="status">{message}</p>
 
-            {tab === "Chat" && <TeamChat key={teamId} teamId={teamId} uid={uid!} />}
+            {(tab === "Chat" || tab === "Meetings") && (
+              <div className={tab === "Chat" ? "[&>section:first-child]:hidden" : "[&>section:last-child]:hidden"}>
+                <TeamChat key={teamId} teamId={teamId} uid={uid!} />
+              </div>
+            )}
 
             {tab === "Overview" && (
               <>
