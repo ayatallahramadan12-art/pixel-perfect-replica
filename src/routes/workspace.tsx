@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
+import { extraTabs } from "@/components/extra-tabs";
 import { Layout } from "@/components/layout";
 import { TasksTab } from "@/components/tasks-tab";
 import { TeamChat } from "@/components/team-chat";
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/workspace")({ component: Workspace });
 
 const field = "w-full rounded-xl border border-input bg-card px-3 py-2";
 const btn = "rounded-xl bg-cta px-4 py-2 font-semibold text-cta-foreground";
-const tabs = ["Overview", "Tasks", "Chat", "Meetings", "Agreement", "Links", "My History"];
+const tabs = ["Overview", "Tasks", "Chat", "Meetings", ...Object.keys(extraTabs), "Agreement", "Links", "My History"];
 const kinds = ["whatsapp", "discord", "drive", "github", "figma", "other"];
 
 function Workspace() {
@@ -82,6 +83,7 @@ function Workspace() {
   const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
   const week = tasks.filter((t) => t.completed_at && t.completed_at >= weekAgo).length;
   const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+  const Extra = extraTabs[tab];
 
   return (
     <Layout>
@@ -104,6 +106,8 @@ function Workspace() {
               </div>
             </div>
             <p role="status">{message}</p>
+
+            {Extra && <Extra key={teamId} teamId={teamId} uid={uid!} isLeader={isLeader} />}
 
             {(tab === "Chat" || tab === "Meetings") && (
               <div className={tab === "Chat" ? "[&>section:first-child]:hidden" : "[&>section:last-child]:hidden"}>
