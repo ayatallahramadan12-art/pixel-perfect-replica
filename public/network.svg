@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+<style>
+.a{animation:drift 14s ease-in-out infinite alternate}.b{animation:drift 19s ease-in-out infinite alternate-reverse}.p{animation:pulse 4s ease-in-out infinite}
+@keyframes drift{to{transform:translate(30px,-40px)}}@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><radialGradient id="g"><stop offset="0" stop-color="#5CC8A1" stop-opacity=".45"/><stop offset="1" stop-color="#5CC8A1" stop-opacity="0"/></radialGradient><radialGradient id="l"><stop offset="0" stop-color="#C7F464" stop-opacity=".3"/><stop offset="1" stop-color="#C7F464" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="800" fill="#0A2E29"/>
+<circle class="a" cx="180" cy="160" r="380" fill="url(#g)"/><circle class="b" cx="1050" cy="620" r="420" fill="url(#l)"/>
+<g class="a" stroke="#5CC8A1" stroke-opacity=".35" fill="none"><path d="M60 120L230 260L110 440L300 590L180 730M230 260L410 110L600 60L790 130L960 80L1140 210M960 80L1010 300L1140 210L1110 450L1010 300M1110 450L940 590L1080 730M940 590L770 720L560 750L300 590"/></g>
+<g class="a" fill="#C7F464"><circle class="p" cx="230" cy="260" r="7"/><circle cx="410" cy="110" r="4"/><circle class="p" cx="960" cy="80" r="6"/><circle cx="1010" cy="300" r="8"/><circle class="p" cx="940" cy="590" r="7"/><circle cx="300" cy="590" r="6"/></g>
+<g class="a" fill="#5CC8A1"><circle cx="60" cy="120" r="5"/><circle class="p" cx="110" cy="440" r="6"/><circle cx="600" cy="60" r="4"/><circle cx="790" cy="130" r="5"/><circle class="p" cx="1140" cy="210" r="5"/><circle cx="1110" cy="450" r="4"/><circle cx="770" cy="720" r="5"/><circle class="p" cx="180" cy="730" r="5"/></g>
+</svg>
