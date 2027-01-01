@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent, type ReactElement } from "react";
+import { Availability } from "@/components/availability";
 import { supabase } from "@/integrations/supabase/client";
 
 // new tables are not in the generated types yet
@@ -69,4 +70,4 @@ function Decisions({ teamId, uid, isLeader }: Props) {
 }
 
 // add new workspace tabs here
-export const extraTabs: Record<string, (props: Props) => ReactElement> = { Decisions };
+export const extraTabs: Record<string, (props: Props) => ReactElement> = { Decisions, Availability };
