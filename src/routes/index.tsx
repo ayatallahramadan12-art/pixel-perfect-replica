@@ -1,79 +1,73 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarClock, ClipboardList, KanbanSquare, LineChart, MessagesSquare, Vote } from "lucide-react";
+import { Rocket, Search, UsersRound } from "lucide-react";
+import { useState } from "react";
 import { Layout } from "@/components/layout";
+import { TeamCard, useTeams } from "@/components/team-card";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Mosh-Lwahdak | You Don't Build Alone" }] }),
   component: Index,
 });
 
-// Photos by Vitaly Gariev on Unsplash (Unsplash License)
-const img = (id: string) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=70&w=1200&auto=format&fit=crop`;
-const photo = "h-full min-h-64 w-full rounded-[2rem] object-cover";
-const cta = "rounded-full bg-cta px-8 py-4 font-semibold text-cta-foreground transition hover:-translate-y-1";
-const tile = "rounded-[2rem] p-8 transition hover:-translate-y-1";
-
+// Photo by Vitaly Gariev on Unsplash (Unsplash License)
+const hero = "https://images.unsplash.com/photo-1758270705317-3ef6142d306f?fm=jpg&q=70&w=1200&auto=format&fit=crop";
+const outline = "rounded-xl border border-mint px-6 py-4 font-semibold";
 const steps = [
-  ["01", "Discover People", "Find teammates by skills and interests."],
-  ["02", "Build Your Team", "Agree on roles, commitment and milestones."],
-  ["03", "Organize and Achieve", "Plan tasks, track progress and record contributions."],
-];
-const features = [
-  [KanbanSquare, "Task board", "Priorities, deadlines and review before done."],
-  [MessagesSquare, "Team chat", "Reply, pin and turn messages into tasks."],
-  [Vote, "Decisions", "Vote together and keep a record."],
-  [CalendarClock, "Availability", "Find a meeting time that works."],
-  [ClipboardList, "Team rules", "Agree on how you will work."],
-  [LineChart, "Contributions", "See what each person has completed."],
+  [Search, "Discover People", "Search by skill and interest.", "/people", "Find Teammates"],
+  [UsersRound, "Build Your Team", "Create a project and choose the roles you need.", "/create-team", "Create a Project"],
+  [Rocket, "Organize and Achieve", "Assign tasks, set deadlines and track progress.", "/workspace", "Open Workspace"],
 ] as const;
 
 function Index() {
+  const [active, setActive] = useState(0);
+  const { data: teams = [] } = useTeams();
+  const [, , text, to, label] = steps[active];
+
   return (
     <Layout>
-      <section className="bg-[#0A2E29] bg-[url(/network.svg)] bg-cover bg-center px-4 pb-28 pt-40 text-center text-white">
-        <div className="animate-rise">
-          <p className="eyebrow text-mint">Find your people. Build your team. Keep moving.</p>
-          <h1 className="mx-auto mt-6 max-w-4xl text-6xl font-extrabold leading-none text-white sm:text-8xl">You Don’t Build <span className="text-[#C7F464]">Alone.</span></h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-white/80">Find the right people, build your dream team, and turn your ideas into real projects.</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link to="/teams" className={cta}>Find Your Team</Link>
-            <Link to="/create-team" className="rounded-full border border-white/30 bg-white/10 px-8 py-4 font-semibold backdrop-blur">Create a Team</Link>
+      <section className="bg-primary-deep text-primary-foreground">
+        <div className="page grid items-center gap-12 py-16 md:grid-cols-2">
+          <div className="animate-rise">
+            <h1 className="text-5xl font-extrabold leading-tight text-primary-foreground sm:text-6xl">You Don’t Build <span className="text-[#C7F464]">Alone.</span></h1>
+            <p className="mt-5 max-w-lg text-lg opacity-90">Find the right people, build your team, and turn your ideas into real projects.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/teams" className="rounded-xl bg-cta px-6 py-4 font-semibold text-cta-foreground">Explore Teams</Link>
+              <Link to="/people" className={outline}>Find Teammates</Link>
+              <Link to="/create-team" className={outline}>Create a Project</Link>
+            </div>
           </div>
+          <img src={hero} alt="Students working together around a laptop" className="aspect-[4/3] w-full animate-rise rounded-3xl bg-mint-soft object-cover shadow-2xl" />
         </div>
       </section>
 
-      <section id="how" className="page grid gap-4 py-16 md:grid-cols-3">
-        <img src={img("1758270705317-3ef6142d306f")} alt="Students working around a laptop" className={`${photo} md:col-span-2`} />
-        <div className={`${tile} bg-cta text-cta-foreground`}>
-          <p className="text-3xl font-extrabold">Great ideas stall without the right team.</p>
-          <p className="mt-4">Mosh-Lwahdak helps you find your people and keep the work moving.</p>
-        </div>
-        {steps.map(([number, title, text], i) => (
-          <article key={number} className={`${tile} ${i === 1 ? "bg-primary text-primary-foreground" : "border bg-white"}`}>
-            <p className="text-6xl font-extrabold text-mint">{number}</p>
-            <p className="mt-6 text-2xl font-bold">{title}</p>
-            <p className="mt-2 opacity-80">{text}</p>
-          </article>
-        ))}
-        <div className={`${tile} bg-[#0A2E29] text-white md:row-span-2`}>
-          <p className="text-4xl font-extrabold">Your next project starts with the right people.</p>
-          <Link to="/auth" className={`${cta} mt-8 inline-block`}>Get Started</Link>
-        </div>
-        <img src={img("1758270705518-b61b40527e76")} alt="A group of students collaborating" loading="lazy" className={`${photo} md:col-span-2 md:row-span-2`} />
-      </section>
-
-      <section className="page pb-20">
-        <h2 className="text-4xl font-extrabold">Everything your team needs</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(([Icon, title, text]) => (
-            <article key={title} className={`${tile} group border bg-white hover:bg-primary hover:text-primary-foreground`}>
-              <Icon aria-hidden="true" className="h-9 w-9 text-mint" />
-              <p className="mt-5 text-xl font-bold">{title}</p>
-              <p className="mt-1 opacity-80">{text}</p>
-            </article>
+      <section id="how" className="page py-16">
+        <h2 className="text-center text-3xl font-bold">How It Works</h2>
+        <div className="relative mx-auto mt-10 grid max-w-3xl grid-cols-3 text-center">
+          <div className="absolute left-[16%] right-[16%] top-7 h-0.5 bg-mint" />
+          {steps.map(([Icon, title], i) => (
+            <button key={title} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} aria-pressed={active === i} className="relative flex flex-col items-center gap-3 px-1 text-sm font-semibold sm:text-base">
+              <span className={`flex h-14 w-14 items-center justify-center rounded-full border-2 border-mint transition ${active === i ? "bg-primary text-primary-foreground" : "bg-card text-primary"}`}><Icon aria-hidden="true" /></span>
+              {title}
+            </button>
           ))}
         </div>
+        <div className="surface mx-auto mt-8 max-w-xl p-6 text-center">
+          <p className="text-lg">{text}</p>
+          <Link to={to} className="mt-3 inline-block font-semibold text-primary underline">{label}</Link>
+        </div>
       </section>
+
+      {teams.length > 0 && (
+        <section className="page pb-20">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-3xl font-bold">Projects looking for people</h2>
+            <Link to="/teams" className="font-semibold text-primary underline">View all teams</Link>
+          </div>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {teams.slice(0, 3).map((t) => <TeamCard key={t.id} team={t} />)}
+          </div>
+        </section>
+      )}
     </Layout>
   );
 }
