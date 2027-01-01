@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { createFileRoute, useLocation } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
 import { Layout } from "@/components/layout";
+import { TeamChat } from "@/components/team-chat";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/workspace")({ component: Workspace });
@@ -9,13 +10,17 @@ export const Route = createFileRoute("/workspace")({ component: Workspace });
 const field = "w-full rounded-xl border border-input bg-card px-3 py-2";
 const btn = "rounded-xl bg-cta px-4 py-2 font-semibold text-cta-foreground";
 const columns = [["todo", "To Do"], ["in_progress", "In Progress"], ["completed", "Completed"]] as const;
-const tabs = ["Overview", "Tasks", "Agreement", "Links", "My History"];
+const tabs = ["Overview", "Tasks", "Chat", "Agreement", "Links", "My History"];
 const kinds = ["whatsapp", "discord", "drive", "github", "figma", "other"];
 
 function Workspace() {
   const [selected, setSelected] = useState("");
   const [tab, setTab] = useState("Overview");
   const [message, setMessage] = useState("");
+  const hash = useLocation({ select: (l) => l.hash });
+  useEffect(() => {
+    if (hash === "chat") setTab("Chat");
+  }, [hash]);
   const mine = useQuery({
     queryKey: ["mine", "teams"],
     queryFn: async () => {
@@ -92,6 +97,8 @@ function Workspace() {
               </div>
             </div>
             <p role="status">{message}</p>
+
+            {tab === "Chat" && <TeamChat key={teamId} teamId={teamId} uid={uid!} />}
 
             {tab === "Overview" && (
               <>
