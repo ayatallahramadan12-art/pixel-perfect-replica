@@ -2,7 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
-const links = [["/", "Home"], ["/teams", "Explore Teams"], ["/people", "Find Teammates"], ["/workspace", "Workspace"], ["/chat", "Chat"], ["/profile", "My Profile"]] as const;
+const links = [["/", "Home"], ["/teams", "Explore Teams"], ["/people", "Find Teammates"], ["/workspace", "Workspace"], ["/profile", "My Profile"]] as const;
 
 const banners: Record<string, [string, string]> = {
   "/people": ["Find Teammates", "Meet people whose skills complete yours."],
