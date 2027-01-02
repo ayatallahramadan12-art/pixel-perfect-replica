@@ -13,16 +13,16 @@ const empty = { q: "", skill: "", interest: "" };
 function People() {
   const [f, setF] = useState(empty);
   const { data = [], isPending, error } = useQuery({
-    queryKey: ["people-with-teams"],
+    queryKey: ["people"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("profiles").select("*, team_members!team_members_user_id_fkey(teams(id, name))").order("created_at", { ascending: false });
+      const { data, error } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
       if (error) throw error;
-      return data;
+      return data as any[];
     },
   });
   const unique = (items: string[]) => [...new Set(items)].sort();
   const shown = data.filter((p) =>
-    `${p.full_name} ${p.bio} ${p.skills.join(" ")}`.toLowerCase().includes(f.q.toLowerCase()) &&
+    `${p.full_name} ${p.bio} ${p.headline ?? ""} ${p.skills.join(" ")}`.toLowerCase().includes(f.q.toLowerCase()) &&
     (!f.skill || p.skills.includes(f.skill)) &&
     (!f.interest || p.interests.includes(f.interest)));
   const select = (key: "skill" | "interest", label: string, all: string, options: string[]) => (
@@ -49,36 +49,24 @@ function People() {
           {select("interest", "Interest", "All interests", unique(data.flatMap((p) => p.interests)))}
         </div>
         <p className="my-6 font-semibold text-muted-foreground">{isPending ? "Loading people..." : error ? "Could not load people." : `${shown.length} people found`}</p>
-        {!isPending && !error && shown.length === 0 && (
-          <div className="surface p-10 text-center">
-            <p className="mb-4">No one matches these filters.</p>
-            <button onClick={() => setF(empty)} className="underline">Clear filters</button>
-          </div>
-        )}
-        <div className="grid gap-5 lg:grid-cols-2">
-          {shown.map((p) => {
-            const links = [["GitHub", p.github_url], ["LinkedIn", p.linkedin_url]].filter(([, url]) => /^https?:/i.test(url ?? ""));
-            const teams = p.team_members.flatMap((m) => (m.teams ? [m.teams] : []));
-            return (
-              <article key={p.id} className="surface surface-hover flex flex-col gap-5 p-6 sm:flex-row">
-                {p.avatar_url ? <img src={p.avatar_url} alt="" className="h-24 w-24 shrink-0 rounded-2xl object-cover" /> : <div aria-hidden="true" className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-primary text-4xl font-bold text-primary-foreground">{p.full_name.charAt(0).toUpperCase()}</div>}
-                <div className="min-w-0 flex-1">
-                  <h2 dir="auto" className="text-2xl font-bold">{p.full_name}</h2>
-                  <p dir="auto" className="mt-1 text-muted-foreground">{p.bio || "No bio yet."}</p>
-                  <Tags items={p.skills} />
-                  {p.interests.length > 0 && <p className="mt-3 text-sm"><span className="font-semibold">Interested in:</span> {p.interests.join(", ")}</p>}
-                  {(p.previous_projects?.length ?? 0) > 0 && <p className="mt-1 text-sm"><span className="font-semibold">Previous projects:</span> {p.previous_projects?.join(", ")}</p>}
-                  {teams.length > 0 && (
-                    <p className="mt-1 text-sm"><span className="font-semibold">Teams:</span> {teams.map((t) => <Link key={t.id} to="/team/$id" params={{ id: t.id }} className="mr-2 underline">{t.name}</Link>)}</p>
-                  )}
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <ConnectButton personId={p.id} />
-                    {links.map(([label, url]) => <a key={label} href={url!} target="_blank" rel="noreferrer" className="rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary">{label}</a>)}
-                  </div>
+        {!isPending && !error && shown.length === 0 && <button onClick={() => setF(empty)} className="underline">Clear filters</button>}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((p) => (
+            <article key={p.id} className="surface surface-hover flex flex-col overflow-hidden text-center">
+              <div className="h-20 bg-primary-deep" />
+              <div className="flex flex-1 flex-col items-center px-5 pb-6">
+                {p.avatar_url ? <img src={p.avatar_url} alt="" className="-mt-10 h-20 w-20 rounded-full border-4 border-card object-cover" /> : <div aria-hidden="true" className="-mt-10 flex h-20 w-20 items-center justify-center rounded-full border-4 border-card bg-cta text-3xl font-extrabold text-cta-foreground">{p.full_name.charAt(0).toUpperCase()}</div>}
+                <h2 dir="auto" className="mt-3 text-xl font-bold">{p.full_name}</h2>
+                <p dir="auto" className="mt-1 line-clamp-2 text-sm text-muted-foreground">{p.headline || p.bio}</p>
+                {p.availability && <p className="mt-2 text-sm font-semibold text-primary">{p.availability}</p>}
+                <Tags items={p.skills.slice(0, 4)} />
+                <div className="mt-auto flex flex-wrap justify-center gap-2 pt-5">
+                  <Link to="/person/$id" params={{ id: p.id }} className="rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary">View profile</Link>
+                  <ConnectButton personId={p.id} />
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </Layout>
