@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { ConnectButton } from "@/components/connect-button";
 import { Layout, Tags } from "@/components/layout";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -37,6 +38,9 @@ function People() {
     <Layout>
       <div className="page py-10">
         <h1>Find Teammates</h1>
+        <div className="mb-5 text-right">
+          <Link to="/network" className="inline-block rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground">My Network</Link>
+        </div>
         <div className="surface grid gap-4 p-5 md:grid-cols-3">
           <label className="text-sm font-semibold">Search
             <input value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} placeholder="Name, skill or bio" className={field} />
@@ -67,11 +71,10 @@ function People() {
                   {teams.length > 0 && (
                     <p className="mt-1 text-sm"><span className="font-semibold">Teams:</span> {teams.map((t) => <Link key={t.id} to="/team/$id" params={{ id: t.id }} className="mr-2 underline">{t.name}</Link>)}</p>
                   )}
-                  {links.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-3">
-                      {links.map(([label, url]) => <a key={label} href={url!} target="_blank" rel="noreferrer" className="rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary">{label}</a>)}
-                    </div>
-                  )}
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <ConnectButton personId={p.id} />
+                    {links.map(([label, url]) => <a key={label} href={url!} target="_blank" rel="noreferrer" className="rounded-xl border border-primary px-4 py-2 text-sm font-semibold text-primary">{label}</a>)}
+                  </div>
                 </div>
               </article>
             );
