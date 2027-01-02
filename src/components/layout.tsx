@@ -7,6 +7,7 @@ const links = [["/", "Home"], ["/teams", "Explore Teams"], ["/people", "Find Tea
 const banners: Record<string, [string, string]> = {
   "/people": ["Find Teammates", "Meet people whose skills complete yours."],
   "/profile": ["My Profile", "Show people what you bring to a team."],
+  "/create-team": ["Create a Project", "Turn your idea into a project with the right people."],
   "/workspace": ["Team Workspace", "Agree, plan and keep moving together."],
 };
 
